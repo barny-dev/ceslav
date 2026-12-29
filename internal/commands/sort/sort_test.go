@@ -31,6 +31,8 @@ func TestSortRecordsWithoutCSV(t *testing.T) {
 		{"requested named column", []string{"-j", "-k", "-b", "+d%amount"}, []string{"name", "amount"}, [][]string{{"2", "10"}, {"1", "20"}}, [][]string{{"name", "amount"}, {"2", "10"}, {"1", "20"}}},
 		{"mixed key directions", []string{"-b", "+s#0,-d#1"}, nil, [][]string{{"a", "1"}, {"b", "9"}, {"a", "3"}}, [][]string{{"a", "3"}, {"a", "1"}, {"b", "9"}}},
 		{"exact numeric order", []string{"-b", "+d#0"}, nil, [][]string{{"0.10000000000000000002"}, {"1/10"}, {"0.10000000000000000001"}}, [][]string{{"1/10"}, {"0.10000000000000000001"}, {"0.10000000000000000002"}}},
+		{"equivalent numbers", []string{"-b", "+d#0"}, nil, [][]string{{"1/2"}, {"0.5"}, {"5e-1"}}, [][]string{{"1/2"}, {"0.5"}, {"5e-1"}}},
+		{"ties after all keys", []string{"-b", "+s#0,-d#1"}, nil, [][]string{{"a", "1", "z"}, {"b", "9", "q"}, {"a", "2", "x"}, {"a", "1", "a"}}, [][]string{{"a", "2", "x"}, {"a", "1", "z"}, {"a", "1", "a"}, {"b", "9", "q"}}},
 		{"header only", []string{"-j", "-k", "-b", "+s%city"}, []string{"city"}, nil, [][]string{{"city"}}},
 	}
 	for _, tc := range cases {

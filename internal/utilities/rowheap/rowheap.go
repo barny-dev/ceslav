@@ -6,25 +6,32 @@ import (
 	"github.com/barny-dev/ceslav/internal/utilities/sortfunction"
 )
 
+type entry struct {
+	row   row.Row
+	order int
+}
+
 type RowHeap struct {
-	storage  []row.Row
+	storage  []entry
+	next     int
 	sortFunc sortfunction.SortFunction
 }
 
 func New(sortFunc sortfunction.SortFunction) *RowHeap {
 	return &RowHeap{
-		storage:  make([]row.Row, 0),
+		storage:  make([]entry, 0),
 		sortFunc: sortFunc,
 	}
 }
 
 func (rh *RowHeap) Push(x any) {
-	rh.storage = append(rh.storage, x.(row.Row))
+	rh.storage = append(rh.storage, entry{row: x.(row.Row), order: rh.next})
+	rh.next++
 }
 
 func (rh *RowHeap) Pop() any {
 	n := len(rh.storage)
-	x := rh.storage[n-1]
+	x := rh.storage[n-1].row
 	rh.storage = rh.storage[0 : n-1]
 	return x
 }
@@ -43,7 +50,10 @@ func (rh *RowHeap) Len() int {
 
 func (rh *RowHeap) Less(i, j int) bool {
 	a, b := rh.storage[i], rh.storage[j]
-	ord := rh.sortFunc(a, b)
+	ord := rh.sortFunc(a.row, b.row)
+	if ord == sortfunction.OrdEQ {
+		return a.order < b.order
+	}
 	return ord <= sortfunction.OrdLE
 }
 

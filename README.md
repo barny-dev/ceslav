@@ -49,7 +49,7 @@ All commands support:
 
 Name-based keys require `-j`. Duplicate matching header names are ambiguous; use an index instead. For sorting, `-k` requires `-j`; input headers are omitted unless `-k` is set.
 
-String ordering is case-sensitive Go string order, without locale collation. Numeric values use `math/big.Rat` syntax, including decimal, exponent and fraction forms such as `1.5`, `1e3` and `3/2`. Empty or malformed numeric keys are errors. Sorting retains all records in memory; equal keys currently have no stability guarantee.
+String ordering is case-sensitive Go string order, without locale collation. Numeric values use `math/big.Rat` syntax, including decimal, exponent and fraction forms such as `1.5`, `1e3` and `3/2`. Empty or malformed numeric keys are errors. Sorting retains all records in memory. Records that compare equal on all sort keys retain their input order.
 
 ## Column selection and removal
 
